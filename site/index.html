@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b51f35">
+  <title>¡Cuenta regresiva para Navidad!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 22px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #fff; text-align: center;
+      background:
+        radial-gradient(circle at 12% 18%, #ffffff35 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 28%, #ffffff35 0 2px, transparent 3px),
+        radial-gradient(circle at 25% 78%, #ffffff35 0 2px, transparent 3px),
+        linear-gradient(145deg, #0b563d, #123c32 55%, #082d27);
+      background-size: 90px 90px, 120px 120px, 140px 140px, auto;
+    }
+    main {
+      width: min(100%, 470px); padding: 32px 22px 28px; border-radius: 30px;
+      background: #ffffff12; border: 1px solid #ffffff35;
+      box-shadow: 0 22px 70px #001b16a0; backdrop-filter: blur(8px);
+    }
+    .tree { font-size: 66px; line-height: 1; }
+    h1 { margin: 15px 0 8px; font-size: clamp(2rem, 8vw, 2.7rem); line-height: 1.05; }
+    .subtitle { margin: 0 0 25px; color: #e6f6eb; font-size: 1.05rem; }
+    .count {
+      display: grid; place-items: center; width: min(64vw, 230px);
+      aspect-ratio: 1; margin: 0 auto 20px; border-radius: 50%;
+      background: #fff; color: #b51f35; border: 9px solid #e8c66d;
+      box-shadow: 0 8px 0 #9e783b;
+    }
+    .number { font-size: clamp(5rem, 24vw, 7.5rem); font-weight: 900; line-height: .9; }
+    .days { margin-top: 8px; font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; }
+    .message { min-height: 30px; font-size: 1.15rem; font-weight: 650; }
+    .date { margin-top: 14px; color: #d4e9dc; font-size: .9rem; }
+    .snow { margin-top: 22px; font-size: 1.7rem; letter-spacing: .45rem; }
+    @media (max-width: 360px) { main { padding: 26px 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tree" aria-hidden="true">🎄</div>
+    <h1>¡Ya viene<br>Navidad!</h1>
+    <p class="subtitle">La magia está cada vez más cerca…</p>
+    <div class="count" aria-live="polite">
+      <div>
+        <div class="number" id="days">16</div>
+        <div class="days" id="unit">DÍAS</div>
+      </div>
+    </div>
+    <div class="message" id="message">¡Que comience la cuenta regresiva! 🎅</div>
+    <div class="date">🎁 Navidad · 25 de diciembre</div>
+    <div class="snow" aria-hidden="true">❄️ ✨ ❄️</div>
+  </main>
+  <script>
+    function updateCountdown() {
+      const now = new Date();
+      const year = now.getFullYear();
+      let christmas = new Date(year, 11, 25);
+      if (now >= christmas) christmas = new Date(year + 1, 11, 25);
+      const today = new Date(year, now.getMonth(), now.getDate());
+      const daysLeft = Math.ceil((christmas - today) / 86400000);
+      document.getElementById('days').textContent = daysLeft;
+      document.getElementById('unit').textContent = daysLeft === 1 ? 'DÍA' : 'DÍAS';
+      document.getElementById('message').textContent =
+        daysLeft === 0 ? '¡HOY ES NAVIDAD! 🎄🎁' :
+        daysLeft === 1 ? '¡Mañana llega la Navidad! 🎅' :
+        daysLeft <= 5 ? '¡Falta muy poquito! 🤩' :
+        '¡Que comience la cuenta regresiva! 🎅';
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60 * 60 * 1000);
+  </script>
+</body>
+</html>
